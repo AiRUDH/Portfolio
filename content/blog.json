@@ -1,0 +1,28 @@
+{
+  "posts": [
+    {
+      "title": "Winning the HPE CodeWar 2024 Hackathon",
+      "slug": "hpe-codewar-2024-winner",
+      "date": "2024-03-15",
+      "excerpt": "How our team delivered a production-ready predictive analytics solution with 85% ML accuracy in just 48 hours.",
+      "content": "### The Challenge\n\nAt HPE CodeWar 2024, teams were tasked with solving a high-stakes prediction problem using enterprise data. The timeline was an intense 48-hour sprint. As the technical project lead, I oversaw the agile sprint roadmap, ensuring our machine learning pipelines and user interface targets aligned.\n\n### Our Approach\n\n1. **Agile Framework**: We structured the hackathon into four distinct 12-hour sprints.\n2. **Feature Engineering**: Built robust data prep scripts to maximize quality before model training.\n3. **ML Benchmarking**: Reached 85% accuracy using ensemble methods.\n\n### The Outcome\n\nWe successfully delivered the MVP on schedule and was awarded First Place for predictive performance and business execution viability.",
+      "tags": ["Hackathon", "AI / ML", "Leadership"]
+    },
+    {
+      "title": "Smart India Hackathon 2024 National Qualifier",
+      "slug": "smart-india-hackathon-2024",
+      "date": "2024-11-20",
+      "excerpt": "Selected as a national qualifier for India's prestigious civic-tech innovation platform.",
+      "content": "### Driving Civic Innovation\n\nThe Smart India Hackathon (SIH) is one of the world's largest open-innovation models. Our project was designed to address municipal service coordination using automated prioritization queues and maps.\n\n### Key Deliverables\n\n- Real-time issues registry with classification models.\n- Responsive dashboard for municipal operators.\n- Citizen reporting gateway with zero-friction UX.\n\nBeing chosen as a national qualifier highlights our commitment to building technology with a clear social purpose.",
+      "tags": ["SIH", "Civic Tech", "Product Strategy"]
+    },
+    {
+      "title": "AlTron: Designing a Fully Offline AI Platform",
+      "slug": "altron-offline-ai-platform",
+      "date": "2025-01-10",
+      "excerpt": "A deep dive into the architecture of a local AI companion executing vision, voice, and learning models offline.",
+      "content": "### Why Offline First?\n\nMost modern AI applications depend on cloud models, introducing issues with latency, subscription costs, and privacy. AlTron was designed to solve this by executing speech-to-text, computer vision, and context learning directly on device.\n\n### Technical Highlights\n\n- **Model Pruning**: Optimized open models to fit on consumer hardware.\n- **Voice Synthesis**: Low-latency local audio engine.\n- **Memory Engine**: Vector store running locally for persistent contextual memory.\n\nWe successfully delivered the MVP, showcasing the power of self-hosted, private agentic workflows.",
+      "tags": ["Offline AI", "Architecture", "MVP"]
+    }
+  ]
+}

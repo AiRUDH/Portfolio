@@ -1,0 +1,109 @@
+# ─────────────────────────────────────────────────────────
+#  Decap CMS — config.yml for AiRUDH™
+#  Backend:   Netlify Git Gateway → GitHub branch: main
+#  Collections built from real schemas in:
+#    content/projects.json  (flat array of project objects)
+#    content/blog.json      (object with "posts" array)
+# ─────────────────────────────────────────────────────────
+
+backend:
+  name: git-gateway   # Uses Netlify Identity + Git Gateway (NOT direct GitHub OAuth)
+  branch: main
+
+# Where uploaded images are stored in the repo
+media_folder: "images/uploads"
+# The public URL path the site uses to serve those images
+public_folder: "/images/uploads"
+
+# ─────────────────────────────────────────────────────────
+#  COLLECTIONS
+# ─────────────────────────────────────────────────────────
+collections:
+
+  # ── 1. PROJECTS ─────────────────────────────────────────
+  # Writes to: content/projects.json
+  # Fields match the schema in projects.json exactly:
+  #   title, description, tags[], category, link,
+  #   bg_style, label_text
+  - name: "projects"
+    label: "Projects"
+    label_singular: "Project"
+    description: "Manage your featured work and portfolio case studies."
+    delete: false
+    editor:
+      preview: false
+    files:
+      - name: "projects"
+        label: "All Projects"
+        file: "content/projects.json"
+        description: "Edit, add, or remove portfolio projects."
+        fields:
+          - label: "Projects"
+            name: "projects"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Title",       name: "title",       widget: "string",
+                  hint: "Display name shown on the card." }
+              - { label: "Description", name: "description", widget: "string",
+                  hint: "One-line summary shown on hover." }
+              - label: "Tags"
+                name: "tags"
+                widget: "list"
+                allow_add: true
+                field: { label: "Tag", name: "tag", widget: "string" }
+                hint: "Short labels e.g. AI / ML, Enterprise, Product."
+              - label: "Category"
+                name: "category"
+                widget: "select"
+                options:
+                  - { label: "AI / ML",       value: "ai" }
+                  - { label: "Web / Design",  value: "web" }
+                  - { label: "Strategy / PM", value: "strategy" }
+                hint: "Used by the filter tabs on the Work page."
+              - { label: "Link",       name: "link",       widget: "string",
+                  default: "#", hint: "Full URL or # if not published yet." }
+              - { label: "Card Background (CSS gradient)",
+                  name: "bg_style",   widget: "string",
+                  hint: "e.g. linear-gradient(145deg, #0d1020, #0a1a30)" }
+              - { label: "Label Text", name: "label_text", widget: "string",
+                  hint: "Large ghosted text behind the card e.g. HPE, AlTron." }
+
+  # ── 2. BLOG / JOURNAL ────────────────────────────────────
+  # Writes to: content/blog.json
+  # Fields match the schema in blog.json exactly:
+  #   title, slug, date, excerpt, content (markdown), tags[]
+  - name: "blog"
+    label: "Journal / Blog"
+    label_singular: "Post"
+    description: "Write and manage AiRUDH™ Tech Insights articles."
+    delete: false
+    editor:
+      preview: false
+    files:
+      - name: "blog"
+        label: "All Posts"
+        file: "content/blog.json"
+        description: "Add or edit journal entries."
+        fields:
+          - label: "Posts"
+            name: "posts"
+            widget: "list"
+            summary: "{{fields.title}} — {{fields.date}}"
+            fields:
+              - { label: "Title",   name: "title",   widget: "string" }
+              - { label: "Slug",    name: "slug",    widget: "string",
+                  hint: "URL-safe identifier e.g. hpe-codewar-2024-winner. No spaces." }
+              - { label: "Date",    name: "date",    widget: "datetime",
+                  format: "YYYY-MM-DD", date_format: "YYYY-MM-DD",
+                  time_format: false, picker_utc: true }
+              - { label: "Excerpt", name: "excerpt", widget: "text",
+                  hint: "One or two sentence summary shown on the blog list." }
+              - { label: "Content", name: "content", widget: "markdown",
+                  hint: "Supports Markdown. Use ### for subheadings." }
+              - label: "Tags"
+                name: "tags"
+                widget: "list"
+                allow_add: true
+                field: { label: "Tag", name: "tag", widget: "string" }
+                hint: "e.g. Hackathon, AI / ML, Leadership."
