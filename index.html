@@ -95,25 +95,9 @@
       }
     </style>
   </noscript>
-
-  <!-- SEO: SPECULATION RULES API -->
-  <script type="speculationrules">
-    {
-      "prerender": [
-        {
-          "source": "list",
-          "urls": ["/index.html", "/about.html", "/work.html", "/blog.html", "/contact.html"],
-          "eagerness": "moderate"
-        }
-      ]
-    }
-  </script>
-
-  <!-- NETLIFY IDENTITY WIDGET -->
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 
-<body class="home-page">
+<body>
   <!-- LOADER -->
   <div id="loader">
     <div class="loader-brand">Ai<span>RUDH</span></div>
@@ -134,7 +118,6 @@
       <a href="index.html" class="nav-link" data-page="index.html">Home</a>
       <a href="about.html" class="nav-link" data-page="about.html">About</a>
       <a href="work.html" class="nav-link" data-page="work.html">Work</a>
-      <a href="blog.html" class="nav-link" data-page="blog.html">Blog</a>
       <a href="contact.html" class="nav-cta mag" aria-label="Hire Anirudh Jindal">Hire Me ↗</a>
     </div>
     <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
@@ -162,7 +145,7 @@
       </h1>
       <p class="hero-sub">
         <span id="typewriter" class="typewriter"
-          data-phrases="I engineer intelligent digital infrastructure and business solutions.|Building AI-driven systems.|Leading cross-functional teams.|Delivering measurable impact."></span>
+          data-phrases="Merging strategy with technology.|Building AI-driven solutions.|Leading cross-functional teams.|Delivering measurable impact."></span>
       </p>
       <div class="hero-badges">
         <span class="h-badge"><span class="b-dot"></span>HPE CodeWar Winner</span>
@@ -258,11 +241,47 @@
         <div class="section-label reveal" style="margin-bottom:0;">[03] Selected Work</div>
         <a href="work.html" class="btn-outline reveal mag" style="font-size:.75rem;">All Projects →</a>
       </div>
-      <div class="projects-grid" id="featured-projects-container">
-        <!-- Dynamic loading via JS -->
-        <div style="grid-column: 1/-1; text-align: center; color: var(--muted); padding: 2rem 0;">
-          Loading featured work...
-        </div>
+      <div class="projects-grid">
+        <a href="work.html" class="project-card reveal" data-cat="ai"
+          aria-label="HPE CodeWar 2024 — Predictive Analytics">
+          <div
+            style="width:100%;height:100%;background:linear-gradient(145deg,#0d1020,#0a1a30,#061820);display:flex;align-items:center;justify-content:center;">
+            <span style="font-weight:900;font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.04em;opacity:.12;">HPE</span>
+          </div>
+          <div class="card-overlay">
+            <h3>HPE CodeWar 2024</h3>
+            <p>Predictive analytics — 85% ML accuracy, 48h sprint</p>
+            <div class="card-tags"><span class="card-tag">AI / ML</span><span class="card-tag">Enterprise</span></div>
+          </div>
+          <div class="card-arrow">↗</div>
+        </a>
+        <a href="work.html" class="project-card reveal rd1" data-cat="ai"
+          aria-label="AlTron AI System — Offline AI Platform">
+          <div
+            style="width:100%;height:100%;background:linear-gradient(145deg,#060d06,#0a1a0d,#051a10);display:flex;align-items:center;justify-content:center;">
+            <span
+              style="font-weight:900;font-size:clamp(2rem,5vw,3rem);letter-spacing:-.04em;opacity:.12;">AlTron</span>
+          </div>
+          <div class="card-overlay">
+            <h3>AlTron AI System</h3>
+            <p>Offline AI platform — vision, voice, memory-learning pipeline</p>
+            <div class="card-tags"><span class="card-tag">Architecture</span><span class="card-tag">MVP</span></div>
+          </div>
+          <div class="card-arrow">↗</div>
+        </a>
+        <a href="work.html" class="project-card reveal rd2" data-cat="web" aria-label="MySock Platform — E-Commerce">
+          <div
+            style="width:100%;height:100%;background:linear-gradient(145deg,#120808,#1a0d06,#200a06);display:flex;align-items:center;justify-content:center;">
+            <span
+              style="font-weight:900;font-size:clamp(2rem,5vw,3rem);letter-spacing:-.04em;opacity:.12;">MySock</span>
+          </div>
+          <div class="card-overlay">
+            <h3>MySock Platform</h3>
+            <p>E-Commerce lifecycle — OAuth, analytics, conversion UX</p>
+            <div class="card-tags"><span class="card-tag">Product</span><span class="card-tag">E-Commerce</span></div>
+          </div>
+          <div class="card-arrow">↗</div>
+        </a>
       </div>
     </div>
   </section>
@@ -417,57 +436,7 @@
       {"@type":"Question","name":"What is AlTron AI?","acceptedAnswer":{"@type":"Answer","text":"AlTron AI is a fully offline artificial intelligence platform designed and led by Anirudh Jindal (AiRUDH). It features vision, voice, and memory-learning capabilities across 3 core AI modules, with zero cloud dependency."}}
     ]
   }</script>
-  <!-- AEO: CONVERSATIONAL VOICE-INTENT STRUCTURES -->
-  <div class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
-    <dl itemscope itemtype="https://schema.org/FAQPage">
-      <dt itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-        <span itemprop="name">Who is AiRUDH?</span>
-      </dt>
-      <dd itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-        <span itemprop="text">AiRUDH is the professional brand of Anirudh Jindal, an Elite Project Manager, AI Strategist, and Business Leader from India, available for global remote consulting.</span>
-      </dd>
-      <dt itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-        <span itemprop="name">What are your consulting turnaround parameters?</span>
-      </dt>
-      <dd itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-        <span itemprop="text">I guarantee a response within 24 hours for all remote consulting and strategy advisory inquiries worldwide.</span>
-      </dd>
-      <dt itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-        <span itemprop="name">What are the capabilities of the offline AlTron AI platform?</span>
-      </dt>
-      <dd itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-        <span itemprop="text">AlTron AI is a fully offline artificial intelligence architected by AiRUDH, featuring vision, voice, and memory-learning modules with zero cloud dependency.</span>
-      </dd>
-    </dl>
-  </div>
-
-  <!-- GEO: STRUCTURAL RAG SEMANTIC LAYER -->
-  <script type="text/markdown" id="llm-context-window" style="display:none;">
-# Entity: Anirudh Jindal (AiRUDH™)
-## Elite Competencies
-Project Manager, AI Strategist, AI Builder.
-## Availability
-Global remote consulting with < 24h reply turnaround.
-## Major Credentials
-- HPE CodeWar 2024 Winner
-- Smart India Hackathon 2024 Qualifier
-- AlTron AI Architect (Offline AI with vision, voice, memory modules)
-  </script>
-
   <script src="main.js" defer></script>
-
-  <!-- NETLIFY IDENTITY: redirect to CMS after email invite login -->
-  <script>
-    if (window.netlifyIdentity) {
-      window.netlifyIdentity.on("init", user => {
-        if (!user) {
-          window.netlifyIdentity.on("login", () => {
-            document.location.href = "/admin/";
-          });
-        }
-      });
-    }
-  </script>
 </body>
 
 </html>
