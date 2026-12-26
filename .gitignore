@@ -1,0 +1,26 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment & private keys (never commit!)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Large local archives & backups (do not push to Git/Vercel)
+_legacy_static_backup/
+web.zip
+web/
+Game/
+Anirudh Jindal _ Project Manager & Business Strategist.html
+PRD.txt

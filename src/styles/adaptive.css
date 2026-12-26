@@ -1,0 +1,783 @@
+/* ─────────────────────────────────────────────
+   Adaptive Dual-Mindset UI Layer
+   1. Desktop / Laptop (>= 1024px): 3-Second Executive Mode
+   2. Mobile (< 768px): Native App Mode (AiRUDH Dark Theme)
+   GPU-only animations (transform, opacity) · Zero extra deps
+   ───────────────────────────────────────────── */
+
+/* ═══ SHARED DEFAULT HIDING (keep desktop completely clean) ═══ */
+.mobile-status-pill,
+.mobile-qc-trigger,
+.mobile-tab-bar,
+.mobile-swipe-hint,
+.mobile-qc-inline,
+.story-strip,
+.qc-root {
+  display: none;
+}
+
+.exec-proof-strip {
+  display: none;
+}
+
+.nav-brand-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* Pulsing AiRUDH accent live dot (NOT literal WhatsApp green) */
+.status-dot-live {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(0, 255, 136, .65);
+  flex-shrink: 0;
+  animation: livePulse 2.2s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes livePulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: .35;
+    transform: scale(.82);
+  }
+}
+
+.avail-label-mobile {
+  display: none;
+}
+
+/* ═══════════════════════════════════════════════
+   1. DESKTOP / LAPTOP (>= 1024px)
+      100% visual parity with original static site
+   ═══════════════════════════════════════════════ */
+@media (min-width: 1024px) {
+  /* Guarantee zero mobile app UI or extra strip leaks on desktop */
+  .mobile-status-pill,
+  .mobile-qc-trigger,
+  .mobile-tab-bar,
+  .mobile-swipe-hint,
+  .mobile-qc-inline,
+  .story-strip,
+  .qc-root,
+  .exec-proof-strip {
+    display: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   2. TABLET (768px - 1023px)
+      Keep clean web nav without mobile app chrome
+   ═══════════════════════════════════════════════ */
+@media (min-width: 768px) and (max-width: 1023px) {
+  #nav {
+    padding: 0 2rem;
+  }
+
+  .nav-menu {
+    position: static;
+    transform: none;
+    flex-direction: row;
+    width: auto;
+    height: auto;
+    padding: 0;
+    background: transparent;
+    backdrop-filter: none;
+    border-left: none;
+    gap: 1.5rem;
+  }
+
+  .nav-link {
+    font-size: .875rem;
+    min-height: 44px;
+  }
+
+  .nav-cta {
+    font-size: .8rem;
+    padding: .55rem 1.35rem;
+    min-height: 44px;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   3. MOBILE (< 768px)
+      "Native App Mode (Instagram + WhatsApp UX
+       in AiRUDH Dark Theme)"
+   ═══════════════════════════════════════════════ */
+@media (max-width: 767px) {
+  :root {
+    --nav-h: 64px;
+    --tab-bar-h: 64px;
+  }
+
+  /* Leave room for fixed bottom glassmorphic tab bar */
+  body {
+    padding-bottom: calc(var(--tab-bar-h) + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* ── Mobile App Top Header Bar ── */
+  #nav {
+    height: var(--nav-h);
+    padding: 0 1rem;
+    background: rgba(10, 10, 10, .86);
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    box-shadow: 0 1px 0 var(--border);
+  }
+
+  .nav-menu {
+    display: none !important;
+  }
+
+  .nav-logo {
+    font-size: 1.32rem;
+    min-height: auto;
+    padding-top: 0;
+    line-height: 1.1;
+  }
+
+  .nav-logo::after {
+    font-size: .4rem;
+    margin-top: 2px;
+  }
+
+  .mobile-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .56rem;
+    letter-spacing: .04em;
+    color: var(--muted);
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  /* 1-Tap Quick-Connect Chat Icon Button (>= 44x44px target) */
+  .mobile-qc-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 255, 136, .32);
+    background: rgba(20, 20, 20, .92);
+    color: var(--accent);
+    flex-shrink: 0;
+    transition: transform .2s var(--spring), background-color .2s var(--ease);
+  }
+
+  .mobile-qc-trigger:active {
+    transform: scale(.92);
+    background: rgba(0, 255, 136, .1);
+  }
+
+  .mobile-qc-dot {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 1.5px solid var(--primary);
+    box-shadow: 0 0 6px rgba(0, 255, 136, .75);
+  }
+
+  /* ── Instagram-Style Horizontally Scrollable Story Chips ── */
+  .story-strip {
+    display: block;
+    margin-top: var(--nav-h);
+    padding: .85rem 0 .65rem;
+    background: rgba(10, 10, 10, .95);
+    border-bottom: 1px solid var(--border);
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .story-track {
+    display: flex;
+    gap: .9rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 1rem;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .story-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .story-chip {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .38rem;
+    min-width: 64px;
+    min-height: 44px;
+    scroll-snap-align: start;
+    transition: transform .2s var(--spring);
+  }
+
+  .story-chip:active {
+    transform: scale(.94);
+  }
+
+  .story-ring {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    padding: 2px;
+    background: linear-gradient(135deg, var(--accent) 0%, rgba(255, 255, 255, .28) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .story-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--secondary);
+    border: 2px solid var(--primary);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .68rem;
+    font-weight: 500;
+    letter-spacing: .04em;
+  }
+
+  .story-label {
+    font-family: 'Inter', sans-serif;
+    font-size: .66rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, .78);
+    white-space: nowrap;
+  }
+
+  /* Compact Hero under Story Strip so CTAs appear cleanly in first viewport */
+  .hero {
+    min-height: calc(100svh - var(--nav-h) - 96px - var(--tab-bar-h));
+    justify-content: center;
+    padding: 2rem 1rem 2.25rem;
+  }
+
+  .hero-headline {
+    font-size: clamp(2.15rem, 10.2vw, 2.9rem);
+    line-height: clamp(2.38rem, 11vw, 3.15rem);
+  }
+
+  .hero-sub {
+    margin-top: .95rem;
+  }
+
+  .hero-badges {
+    margin-top: 1.25rem;
+    gap: .5rem;
+  }
+
+  .hero-cta-row {
+    margin-top: 1.5rem;
+    gap: .65rem;
+  }
+
+  .hero-cta,
+  .hero-cta-sec {
+    padding: .85rem 1.4rem;
+    font-size: .85rem;
+    flex: 1 1 auto;
+    min-height: 46px;
+  }
+
+  /* ── Swipe Hints & Horizontal Snap Carousels ── */
+  .mobile-swipe-hint {
+    display: inline-flex;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .6rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .desktop-only-cta {
+    display: none;
+  }
+
+  .process-header-row {
+    margin-bottom: 1.5rem;
+  }
+
+  .projects-swipe-track {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px;
+    margin-inline: -1rem;
+    padding: 0 1rem 8px;
+    scrollbar-width: none;
+  }
+
+  .projects-swipe-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .projects-swipe-track .project-card {
+    flex: 0 0 82vw;
+    max-width: 320px;
+    scroll-snap-align: start;
+    aspect-ratio: 4 / 3;
+  }
+
+  .projects-swipe-track .card-overlay {
+    transform: translate3d(0, 0, 0);
+    padding: 1.25rem;
+    background: linear-gradient(180deg, transparent 20%, rgba(10, 10, 10, .94) 100%);
+  }
+
+  .projects-swipe-track .card-arrow {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .process-swipe-track {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+    border: none;
+    margin-inline: -1rem;
+    padding: 0 1rem 8px;
+    scrollbar-width: none;
+  }
+
+  .process-swipe-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .process-swipe-track .proc-card {
+    flex: 0 0 76vw;
+    max-width: 276px;
+    scroll-snap-align: start;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--secondary);
+    padding: 1.65rem 1.35rem;
+  }
+
+  /* ── Keep Connect Page strictly AiRUDH Dark Theme (no literal WA green) ── */
+  .ca-whatsapp {
+    border-color: rgba(0, 255, 136, .3);
+  }
+
+  .ca-whatsapp::after {
+    background: rgba(0, 255, 136, .06);
+  }
+
+  .ca-whatsapp:hover {
+    border-color: rgba(0, 255, 136, .55);
+    box-shadow: 0 0 20px rgba(0, 255, 136, .14);
+  }
+
+  .ca-whatsapp .ca-label {
+    color: var(--accent);
+  }
+
+  .social-icon[aria-label="WhatsApp"] {
+    border-color: rgba(0, 255, 136, .32) !important;
+  }
+
+  /* ── Inline Quick-Connect Bar inside /contact on Mobile ── */
+  .mobile-qc-inline {
+    display: flex;
+    flex-direction: column;
+    gap: .85rem;
+    padding: 1.1rem;
+    margin-bottom: 1.25rem;
+    border-radius: 14px;
+    background: #121212;
+    border: 1px solid var(--border);
+  }
+
+  .mobile-qc-inline-head {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .62rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* ── Shift Back-To-Top FAB above fixed bottom tab bar ── */
+  #fab {
+    bottom: calc(var(--tab-bar-h) + env(safe-area-inset-bottom, 0px) + 14px);
+    right: 14px;
+    background: rgba(10, 10, 10, .85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .avail-label-desktop {
+    display: none;
+  }
+
+  .avail-label-mobile {
+    display: inline;
+  }
+
+  .filter-tab,
+  .bio-cap a,
+  .form-toggle {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  footer a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 .25rem;
+  }
+
+  /* ── Fixed Bottom Glassmorphic Tab Bar (Instagram UX, AiRUDH Dark) ── */
+  .mobile-tab-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 6000;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: stretch;
+    padding: 6px 8px max(8px, env(safe-area-inset-bottom, 0px));
+    background: rgba(10, 10, 10, .86);
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    border-top: 1px solid rgba(255, 255, 255, .09);
+  }
+
+  .mobile-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 44px;
+    min-height: 48px;
+    color: rgba(255, 255, 255, .52);
+    border-radius: 10px;
+    position: relative;
+    transition: color .2s var(--ease), transform .15s var(--spring);
+  }
+
+  .mobile-tab:active {
+    transform: scale(.93);
+  }
+
+  .mobile-tab.active {
+    color: var(--accent);
+  }
+
+  .mobile-tab.active::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: translateX(-50%);
+    box-shadow: 0 0 8px rgba(0, 255, 136, .6);
+  }
+
+  .mobile-tab-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+  }
+
+  .mobile-tab-label {
+    font-family: 'Inter', sans-serif;
+    font-size: .64rem;
+    font-weight: 500;
+    letter-spacing: .01em;
+  }
+
+  /* ── WhatsApp-Inspired Quick-Connect Chat Drawer (GPU transform-only) ── */
+  .qc-root {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+    pointer-events: none;
+  }
+
+  .qc-root.open {
+    pointer-events: auto;
+  }
+
+  .qc-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .68);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity .28s var(--ease);
+    will-change: opacity;
+  }
+
+  .qc-root.open .qc-backdrop {
+    opacity: 1;
+  }
+
+  .qc-sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #121212;
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 20px 20px 0 0;
+    padding: 10px 16px max(18px, env(safe-area-inset-bottom, 0px));
+    transform: translate3d(0, 102%, 0);
+    transition: transform .34s var(--spring);
+    will-change: transform;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-height: 86svh;
+    overflow-y: auto;
+  }
+
+  .qc-root.open .qc-sheet {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .qc-handle {
+    width: 38px;
+    height: 4px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, .2);
+    margin: 0 auto 2px;
+  }
+
+  .qc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .qc-identity {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    min-width: 0;
+  }
+
+  .qc-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--secondary);
+    border: 1px solid rgba(0, 255, 136, .45);
+    color: var(--accent);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: .88rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .qc-name {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 1rem;
+    color: var(--text);
+    line-height: 1.15;
+  }
+
+  .qc-name span {
+    color: var(--muted);
+    font-size: .55rem;
+    font-weight: 400;
+    vertical-align: super;
+  }
+
+  .qc-status {
+    display: flex;
+    align-items: center;
+    gap: .38rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .58rem;
+    letter-spacing: .04em;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .qc-close {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, .03);
+    flex-shrink: 0;
+  }
+
+  .qc-close:active {
+    transform: scale(.93);
+  }
+
+  .qc-thread {
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+  }
+
+  .qc-bubble {
+    padding: .85rem 1rem;
+    border-radius: 14px;
+    font-size: .84rem;
+    line-height: 1.5;
+  }
+
+  .qc-bubble-in {
+    align-self: flex-start;
+    max-width: 90%;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid var(--border);
+    color: rgba(255, 255, 255, .82);
+    border-bottom-left-radius: 4px;
+  }
+
+  .qc-bubble-out {
+    align-self: flex-end;
+    width: 100%;
+    background: rgba(0, 255, 136, .08);
+    border: 1px solid rgba(0, 255, 136, .28);
+    color: var(--text);
+    border-bottom-right-radius: 4px;
+  }
+
+  .qc-draft-label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .56rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: .3rem;
+  }
+
+  .qc-chips {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+  }
+
+  .qc-chip {
+    min-height: 44px;
+    padding: .5rem .95rem;
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(255, 255, 255, .03);
+    color: rgba(255, 255, 255, .82);
+    font-size: .78rem;
+    font-weight: 500;
+    transition: border-color .2s var(--ease), background-color .2s var(--ease), color .2s var(--ease), transform .15s var(--spring);
+  }
+
+  .qc-chip:active {
+    transform: scale(.96);
+  }
+
+  .qc-chip.active {
+    border-color: var(--accent);
+    background: rgba(0, 255, 136, .14);
+    color: var(--accent);
+  }
+
+  .qc-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .65rem;
+  }
+
+  .qc-btn {
+    min-height: 48px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .86rem;
+    font-weight: 700;
+    letter-spacing: .01em;
+    transition: transform .15s var(--spring);
+  }
+
+  .qc-btn:active {
+    transform: scale(.96);
+  }
+
+  .qc-btn-primary {
+    background: var(--accent);
+    color: #000;
+  }
+
+  .qc-btn-secondary {
+    background: var(--secondary);
+    border: 1px solid rgba(255, 255, 255, .14);
+    color: var(--text);
+  }
+
+  /* Compact footer breathing room on mobile */
+  footer {
+    padding: 2rem 1rem 2.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot-live {
+    animation: none !important;
+  }
+
+  .qc-sheet,
+  .qc-backdrop {
+    transition: none !important;
+  }
+}

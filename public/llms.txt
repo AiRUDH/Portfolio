@@ -1,0 +1,36 @@
+# AiRUDH™ — Anirudh Jindal
+
+> Official portfolio and consulting hub of Anirudh Jindal (AiRUDH™), a Project Manager, Business Strategist, and AI Builder from Baraut, Uttar Pradesh, India. HPE CodeWar 2024 Winner. Smart India Hackathon 2024 Qualifier. Creator of AlTron AI.
+
+## Identity
+- Name: Anirudh Jindal
+- Brand: AiRUDH™ ("Where Business Meets Intelligence")
+- Location: Baraut, Uttar Pradesh, India (IST, UTC+5:30)
+- Availability: Worldwide remote consulting, strategy advisory, fractional PM, and AI projects
+- Response Time: Under 24 hours
+
+## Key Pages
+- [Home](https://airudh.in/): Overview, capabilities, selected work, process, and impact metrics
+- [About](https://airudh.in/about): Biography, values, technical and leadership skill matrix
+- [Work](https://airudh.in/work): Case studies across AI/ML, product leadership, and strategy
+- [Contact](https://airudh.in/contact): Direct connect hub (WhatsApp, Email, LinkedIn, Phone, structured brief form)
+
+## Core Impact & Recognition
+- 3+ Years Experience in IT operations, CRM, project management, and AI/ML engineering
+- 15+ Projects Delivered
+- 85% ML Accuracy (HPE CodeWar Hackathon 2024 Winner — 48h sprint)
+- 40% Development Time Reduction
+- Smart India Hackathon 2024 National Qualifier
+
+## Featured Projects
+- **HPE CodeWar Hackathon 2024**: Predictive analytics enterprise solution delivered in 48 hours using Agile sprints and rapid AI prototyping (85% ML accuracy, 40% dev time saved).
+- **AlTron — Offline AI System**: Fully offline AI platform featuring vision, voice, and memory-learning capabilities across 3 core modules with zero cloud dependency.
+- **MySock — E-Commerce Platform**: Full product lifecycle from PRD to production with Google OAuth, session analytics, conversion UX, and SEO architecture.
+- **Smart India Hackathon 2024**: National civic-tech initiative for the Government of India.
+- **KidLet Wear**: Full e-commerce brand build.
+
+## Contact
+- Email: work.anirudhjindal@gmail.com
+- WhatsApp / Phone: +91 98974 70837
+- LinkedIn: https://linkedin.com/in/anirudh-jindal
+- GitHub: https://github.com/AiRUDH
