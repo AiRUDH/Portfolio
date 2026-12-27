@@ -44,7 +44,7 @@ export default function WorkPage() {
 
   return (
     <main>
-      <div className="page-hero">
+      <section className="page-hero" aria-label="Work Portfolio Introduction">
         <ParticlesCanvas />
         <div className="page-hero-content">
           <div className="ph-label reveal">Portfolio</div>
@@ -57,7 +57,7 @@ export default function WorkPage() {
             Case studies across AI, strategy, and product leadership.
           </p>
         </div>
-      </div>
+      </section>
 
       <Marquee items={WORK_MARQUEE} />
 
@@ -67,6 +67,7 @@ export default function WorkPage() {
             <div className="section-label reveal" style={{ marginBottom: 0 }}>
               [01] Projects
             </div>
+            <h2 className="sr-only">Projects</h2>
             <div className="filter-tabs reveal" role="tablist" aria-label="Filter projects">
               {FILTER_TABS.map((tab) => (
                 <button
@@ -125,6 +126,7 @@ export default function WorkPage() {
       <section className="section" id="case-studies">
         <div className="container">
           <div className="section-label reveal">[02] Case Studies</div>
+          <h2 className="sr-only">Case Studies</h2>
           {CASE_STUDIES.map((cs) => (
             <article className="case-detail reveal" key={cs.num}>
               <div className="cd-num">{cs.num}</div>
@@ -158,6 +160,7 @@ export default function WorkPage() {
       <section className="section">
         <div className="container">
           <div className="section-label reveal">[03] Toolkit</div>
+          <h2 className="sr-only">Toolkit</h2>
           <div className="tools-grid reveal rd1">
             {TOOLKIT_ITEMS.map((tool) => (
               <div className="tool" key={tool}>

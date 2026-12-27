@@ -45,6 +45,9 @@ export interface SkillBar {
   level: number; // 0..100
 }
 
+export const SITE_URL = 'https://hire.airudh.in';
+export const OG_IMAGE_URL = `${SITE_URL}/Professional_PIC-Photoroom.jpg`;
+
 export const SITE_META = {
   brand: 'AiRUDH',
   fullName: 'Anirudh Jindal',

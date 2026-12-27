@@ -11,6 +11,7 @@ export function SelectedWork() {
           <div className="section-label reveal" style={{ marginBottom: 0 }}>
             [03] Selected Work
           </div>
+          <h2 className="sr-only">Selected Work</h2>
           <span className="mobile-swipe-hint" aria-hidden="true">
             Swipe →
           </span>

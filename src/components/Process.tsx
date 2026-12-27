@@ -8,6 +8,7 @@ export function Process() {
           <div className="section-label reveal" style={{ marginBottom: 0 }}>
             [04] How I Work
           </div>
+          <h2 className="sr-only">How I Work</h2>
           <span className="mobile-swipe-hint" aria-hidden="true">
             Swipe →
           </span>

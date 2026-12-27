@@ -1,10 +1,10 @@
+# robots.txt for https://hire.airudh.in
 User-agent: *
 Allow: /
 Disallow: /_legacy_static_backup/
 Disallow: /PRD.txt
 
-Sitemap: https://airudh.in/sitemap.xml
-
+# Search Engine Crawlers
 User-agent: Googlebot
 Allow: /
 Allow: /about
@@ -25,3 +25,30 @@ Allow: /
 
 User-agent: YandexBot
 Allow: /
+
+# Major AI / LLM Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://hire.airudh.in/sitemap.xml

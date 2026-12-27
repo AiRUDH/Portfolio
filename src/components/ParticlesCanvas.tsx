@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { memo, useEffect, useRef } from 'react';
 
 interface Particle {
   x: number;
@@ -25,7 +25,7 @@ const REPEL_DIST_SQ = REPEL_DIST * REPEL_DIST;
  * - Caches parent bounding rect on resize instead of reading it on every mousemove
  * - Respects prefers-reduced-motion
  */
-export function ParticlesCanvas() {
+function ParticlesCanvasBase() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -221,3 +221,5 @@ export function ParticlesCanvas() {
 
   return <canvas id="particles-canvas" ref={canvasRef} aria-hidden="true" />;
 }
+
+export const ParticlesCanvas = memo(ParticlesCanvasBase);

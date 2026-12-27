@@ -73,6 +73,7 @@ export function Impact() {
     <section className="section" id="stats">
       <div className="container">
         <div className="section-label reveal">[05] Impact</div>
+        <h2 className="sr-only">Impact</h2>
         <div className="stats-bar reveal rd1">
           {IMPACT_STATS.map((item) => (
             <StatCell item={item} key={item.label} />

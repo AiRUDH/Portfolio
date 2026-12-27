@@ -2,11 +2,52 @@ import { useState, type FormEvent } from 'react';
 import { Footer } from '../components/Footer';
 import { Marquee } from '../components/Marquee';
 import { ParticlesCanvas } from '../components/ParticlesCanvas';
-import { CONTACT_MARQUEE, OPEN_TO_ITEMS, QUICK_REPLIES, SITE_META } from '../data/siteData';
+import {
+  CONTACT_MARQUEE,
+  OPEN_TO_ITEMS,
+  QUICK_REPLIES,
+  SITE_META,
+  SITE_URL,
+} from '../data/siteData';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useReveal } from '../hooks/useReveal';
 
-type SubmitState = 'idle' | 'sending' | 'sent';
+type SubmitState = 'idle' | 'sending' | 'sent' | 'error' | 'unconfigured';
+
+interface DraftFallback {
+  mailtoHref: string;
+  whatsappHref: string;
+}
+
+const CONTACT_ENDPOINT = (import.meta.env.VITE_CONTACT_ENDPOINT ?? '').trim();
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function buildFallbackLinks(
+  name: string,
+  company: string,
+  email: string,
+  engagementType: string,
+  message: string,
+): DraftFallback {
+  const subject = engagementType
+    ? `Project Brief (${engagementType}) — ${name}`
+    : `Project Brief — ${name}`;
+  const bodyLines = [
+    `Name: ${name}`,
+    company ? `Company: ${company}` : null,
+    `Email: ${email}`,
+    engagementType ? `Engagement Type: ${engagementType}` : null,
+    '',
+    message,
+  ]
+    .filter((line): line is string => line !== null)
+    .join('\n');
+
+  return {
+    mailtoHref: `mailto:${SITE_META.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`,
+    whatsappHref: `https://wa.me/919897470837?text=${encodeURIComponent(bodyLines)}`,
+  };
+}
 
 export default function ContactPage() {
   useDocumentMeta({
@@ -19,6 +60,8 @@ export default function ContactPage() {
 
   const [formOpen, setFormOpen] = useState(false);
   const [submitState, setSubmitState] = useState<SubmitState>('idle');
+  const [feedbackMsg, setFeedbackMsg] = useState('');
+  const [fallbackLinks, setFallbackLinks] = useState<DraftFallback | null>(null);
   const [quickId, setQuickId] = useState<string>(QUICK_REPLIES[0].id);
 
   const activeQuick = QUICK_REPLIES.find((r) => r.id === quickId) ?? QUICK_REPLIES[0];
@@ -30,24 +73,120 @@ export default function ContactPage() {
     if ('vibrate' in navigator) navigator.vibrate(8);
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    if (submitState !== 'idle') return;
-    if ('vibrate' in navigator) navigator.vibrate(15);
+    if (submitState === 'sending') return;
 
+    const formData = new FormData(form);
+    const botcheck = String(formData.get('botcheck') ?? '').trim();
+    if (botcheck) return;
+
+    const name = String(formData.get('name') ?? '').trim();
+    const company = String(formData.get('company') ?? '').trim();
+    const email = String(formData.get('email') ?? '').trim();
+    const engagementType = String(formData.get('engagementType') ?? '').trim();
+    const message = String(formData.get('message') ?? '').trim();
+
+    if (name.length < 2) {
+      setSubmitState('error');
+      setFallbackLinks(null);
+      setFeedbackMsg('Please enter your name (at least 2 characters).');
+      return;
+    }
+
+    if (!EMAIL_PATTERN.test(email)) {
+      setSubmitState('error');
+      setFallbackLinks(null);
+      setFeedbackMsg('Please enter a valid email address.');
+      return;
+    }
+
+    if (message.length < 10) {
+      setSubmitState('error');
+      setFallbackLinks(null);
+      setFeedbackMsg('Please add a brief message (at least 10 characters).');
+      return;
+    }
+
+    const fallback = buildFallbackLinks(name, company, email, engagementType, message);
+
+    if (!CONTACT_ENDPOINT) {
+      setSubmitState('unconfigured');
+      setFallbackLinks(fallback);
+      setFeedbackMsg(
+        'Direct form submission is not configured on this deployment yet. Use Email or WhatsApp below to send your pre-filled brief directly.',
+      );
+      return;
+    }
+
+    if ('vibrate' in navigator) navigator.vibrate(15);
     setSubmitState('sending');
-    window.setTimeout(() => {
+    setFeedbackMsg('');
+    setFallbackLinks(null);
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 12000);
+
+    try {
+      const response = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          company,
+          email,
+          engagementType,
+          message,
+          subject: engagementType
+            ? `Portfolio Brief (${engagementType}) — ${name}`
+            : `Portfolio Brief — ${name}`,
+          source: `${SITE_URL}/contact`,
+        }),
+        signal: controller.signal,
+      });
+
+      let payload: { success?: boolean; message?: string; error?: string } | null = null;
+      const contentType = response.headers.get('content-type') ?? '';
+      if (contentType.includes('application/json')) {
+        payload = (await response.json()) as {
+          success?: boolean;
+          message?: string;
+          error?: string;
+        };
+      }
+
+      if (!response.ok || payload?.success === false) {
+        const serverMsg = payload?.message || payload?.error;
+        throw new Error(serverMsg || `Request failed with status ${response.status}.`);
+      }
+
       setSubmitState('sent');
+      setFeedbackMsg('Your brief has been delivered. I will reply within 24 hours.');
+      setFallbackLinks(null);
       form.reset();
       if ('vibrate' in navigator) navigator.vibrate(30);
-      window.setTimeout(() => setSubmitState('idle'), 4000);
-    }, 900);
+    } catch (err) {
+      const reason =
+        err instanceof DOMException && err.name === 'AbortError'
+          ? 'The request timed out.'
+          : err instanceof Error
+            ? err.message
+            : 'Unable to send your brief right now.';
+      setSubmitState('error');
+      setFallbackLinks(fallback);
+      setFeedbackMsg(`${reason} Please try again or send your pre-filled brief directly below.`);
+    } finally {
+      window.clearTimeout(timeoutId);
+    }
   };
 
   return (
     <main>
-      <div className="page-hero">
+      <section className="page-hero" aria-label="Contact Introduction">
         <ParticlesCanvas />
         <div className="page-hero-content">
           <div className="avail-badge reveal">
@@ -64,7 +203,7 @@ export default function ContactPage() {
             I reply within 24 hours. Every great engagement starts with a single message.
           </p>
         </div>
-      </div>
+      </section>
 
       <Marquee items={CONTACT_MARQUEE} />
 
@@ -290,7 +429,20 @@ export default function ContactPage() {
                 className={`collapsible-form${formOpen ? ' open' : ''}`}
               >
                 <div className="collapsible-inner">
-                  <form className="contact-form" id="contact-form" onSubmit={handleSubmit}>
+                  <form
+                    className="contact-form"
+                    id="contact-form"
+                    onSubmit={handleSubmit}
+                    noValidate
+                  >
+                    <input
+                      type="text"
+                      name="botcheck"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      className="sr-only"
+                      aria-hidden="true"
+                    />
                     <div className="form-row">
                       <div className="form-group">
                         <label htmlFor="brief-name">Name *</label>
@@ -299,6 +451,8 @@ export default function ContactPage() {
                           name="name"
                           type="text"
                           placeholder="Your name"
+                          autoComplete="name"
+                          minLength={2}
                           required
                         />
                       </div>
@@ -309,6 +463,7 @@ export default function ContactPage() {
                           name="company"
                           type="text"
                           placeholder="Optional"
+                          autoComplete="organization"
                         />
                       </div>
                     </div>
@@ -320,6 +475,7 @@ export default function ContactPage() {
                         name="email"
                         type="email"
                         placeholder="your@email.com"
+                        autoComplete="email"
                         required
                       />
                     </div>
@@ -345,6 +501,7 @@ export default function ContactPage() {
                         name="message"
                         rows={5}
                         placeholder="Describe your project, timeline, and budget range…"
+                        minLength={10}
                         required
                       />
                     </div>
@@ -352,21 +509,43 @@ export default function ContactPage() {
                     <button
                       type="submit"
                       className={`submit-btn mag${submitState === 'sent' ? ' sent' : ''}`}
-                      disabled={submitState !== 'idle'}
+                      disabled={submitState === 'sending'}
                     >
-                      {submitState === 'idle' && (
+                      {submitState === 'sending' ? (
+                        <span>Sending…</span>
+                      ) : submitState === 'sent' ? (
+                        <>
+                          <span style={{ fontSize: '1.4rem' }}>✓</span> Brief delivered
+                        </>
+                      ) : (
                         <>
                           <span>Send Brief</span>
                           <span>↗</span>
                         </>
                       )}
-                      {submitState === 'sending' && <span>Sending…</span>}
-                      {submitState === 'sent' && (
-                        <>
-                          <span style={{ fontSize: '1.4rem' }}>✓</span> Message sent!
-                        </>
-                      )}
                     </button>
+
+                    {feedbackMsg && (
+                      <div
+                        className={`form-feedback form-feedback-${submitState}`}
+                        role={submitState === 'error' || submitState === 'unconfigured' ? 'alert' : 'status'}
+                        aria-live="polite"
+                      >
+                        <p>{feedbackMsg}</p>
+                        {fallbackLinks && (
+                          <div className="form-fallback-links">
+                            <a href={fallbackLinks.mailtoHref}>Send via Email ↗</a>
+                            <a
+                              href={fallbackLinks.whatsappHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Send via WhatsApp ↗
+                            </a>
+                          </div>
+                        )}
+                      </div>
+                    )}
 
                     <p
                       style={{
@@ -389,6 +568,7 @@ export default function ContactPage() {
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container" style={{ maxWidth: '700px' }}>
           <div className="section-label reveal">[02] Open To</div>
+          <h2 className="sr-only">Open To</h2>
           <div className="open-to-grid reveal rd1">
             {OPEN_TO_ITEMS.map((item) => (
               <div className="proc-card" key={item.title}>

@@ -2143,6 +2143,56 @@ footer a:hover {
   margin-top: 2rem;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.form-feedback {
+  padding: .85rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: .8rem;
+  line-height: 1.5;
+  background: rgba(255, 255, 255, .03);
+  color: rgba(255, 255, 255, .85);
+}
+
+.form-feedback-sent {
+  border-color: rgba(0, 255, 136, .35);
+  background: rgba(0, 255, 136, .06);
+  color: var(--accent);
+}
+
+.form-feedback-error,
+.form-feedback-unconfigured {
+  border-color: rgba(255, 255, 255, .2);
+}
+
+.form-fallback-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: .65rem;
+}
+
+.form-fallback-links a {
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .68rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Touch feedback without JS layout reflow */
 @media (pointer: coarse) {
   .project-card:active,

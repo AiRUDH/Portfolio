@@ -103,7 +103,7 @@ export function Hero({ ready }: HeroProps) {
   }, [ready]);
 
   return (
-    <section className="hero" role="banner">
+    <section className="hero" aria-label="Introduction">
       <ParticlesCanvas />
       <div className="hero-shapes" aria-hidden="true">
         <div className="h-shape" />

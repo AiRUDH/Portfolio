@@ -53,7 +53,7 @@ export default function AboutPage() {
 
   return (
     <main>
-      <div className="page-hero page-hero-about">
+      <section className="page-hero page-hero-about" aria-label="About Introduction">
         <ParticlesCanvas />
         <div className="page-hero-content">
           <div className="ph-label reveal">About</div>
@@ -63,7 +63,7 @@ export default function AboutPage() {
             <span className="ph-ghost">Person</span>
           </h1>
         </div>
-      </div>
+      </section>
 
       <Marquee items={ABOUT_MARQUEE} />
 
@@ -160,6 +160,7 @@ export default function AboutPage() {
       <section className="section">
         <div className="container">
           <div className="section-label reveal">[02] Values</div>
+          <h2 className="sr-only">Values</h2>
           <div>
             {VALUES_LIST.map((val, idx) => (
               <div className={`val-row reveal${idx > 0 ? ` rd${idx}` : ''}`} key={val.title}>
@@ -181,6 +182,7 @@ export default function AboutPage() {
       <section className="section">
         <div className="container">
           <div className="section-label reveal">[03] Capabilities</div>
+          <h2 className="sr-only">Capabilities</h2>
           <div className="sk-cols" id="skills-grid" ref={skillsRef}>
             <div className="reveal rd1">
               <div className="sk-cat">Leadership &amp; Strategy</div>
