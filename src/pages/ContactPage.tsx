@@ -20,6 +20,7 @@ interface DraftFallback {
 }
 
 const CONTACT_ENDPOINT = (import.meta.env.VITE_CONTACT_ENDPOINT ?? '').trim();
+const LIVE_ROOM_URL = 'https://meet.google.com/ymz-gqcz-zsg';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function buildFallbackLinks(
@@ -276,6 +277,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="connect-actions">
+                  {/* 1. WhatsApp */}
                   <a
                     href={SITE_META.whatsappUrl}
                     target="_blank"
@@ -291,6 +293,30 @@ export default function ContactPage() {
                     </span>
                   </a>
 
+                  {/* 2. Google Meet — ENTER LIVE ROOM (High-contrast animated primary card) */}
+                  <a
+                    href={LIVE_ROOM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ca-btn ca-meet ca-meet-live mag"
+                    aria-label="Enter Live Room on Google Meet"
+                    onClick={() => {
+                      if ('vibrate' in navigator) navigator.vibrate(12);
+                    }}
+                  >
+                    <span className="ca-icon ca-meet-icon" aria-hidden="true">
+                      📹
+                    </span>
+                    <span className="ca-text ca-meet-text">
+                      <span className="ca-label ca-meet-label">
+                        <span className="avail-dot ca-meet-dot" aria-hidden="true" />
+                        ENTER LIVE ROOM
+                      </span>
+                      <span className="ca-hint ca-meet-hint">Google Meet · Direct face-to-face call</span>
+                    </span>
+                  </a>
+
+                  {/* 3. Email */}
                   <a href={SITE_META.emailInquiryHref} className="ca-btn ca-email mag">
                     <span className="ca-icon" aria-hidden="true">
                       📧
@@ -301,6 +327,7 @@ export default function ContactPage() {
                     </span>
                   </a>
 
+                  {/* 4. LinkedIn */}
                   <a
                     href={SITE_META.linkedinUrl}
                     target="_blank"
@@ -316,6 +343,7 @@ export default function ContactPage() {
                     </span>
                   </a>
 
+                  {/* 5. Call Now */}
                   <a href={SITE_META.phoneHref} className="ca-btn ca-schedule mag">
                     <span className="ca-icon" aria-hidden="true">
                       📞
@@ -528,7 +556,11 @@ export default function ContactPage() {
                     {feedbackMsg && (
                       <div
                         className={`form-feedback form-feedback-${submitState}`}
-                        role={submitState === 'error' || submitState === 'unconfigured' ? 'alert' : 'status'}
+                        role={
+                          submitState === 'error' || submitState === 'unconfigured'
+                            ? 'alert'
+                            : 'status'
+                        }
                         aria-live="polite"
                       >
                         <p>{feedbackMsg}</p>
